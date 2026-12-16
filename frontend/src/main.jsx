@@ -97,7 +97,6 @@ function App() {
       <div><h1>My tasks</h1>
         <div>{isLoading ? 'Loading…' : isError ? 'Unable to refresh' : completed + ' of ' + total + ' tasks completed'}</div>
       </div>
-      <div className="ring" style={{ '--progress': percent + '%' }}><b>{isError || isLoading ? '–' : percent + '%'}</b></div>
     </section>
     <div className="layout">
       <TaskForm onCreated={() => setFilter('all')} />

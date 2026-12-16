@@ -53,6 +53,3 @@ curl -i http://127.0.0.1:3000/api/tasks -H 'Content-Type: application/json' -d '
 - `frontend/src/` contains the React task board, RTK Query and task helpers. Helper tests live in `frontend/tests/`.
 - `sql/` holds the assessment scripts. Run all npm and Docker commands from the repository root using the shared package.json.
 
-## Limitations
-
-Everyone shares one task list without authentication. The app loads all tasks at once, so it works best with small lists.
