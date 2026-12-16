@@ -1,0 +1,63 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f7fa; color: #172f3a; font: 15px/1.5 system-ui, sans-serif }
+main { width: min(1040px, 92%); margin: 26px auto 60px }
+header, .banner, nav, li, .meta { display: flex; align-items: center }
+header { gap: 10px; font-size: 21px; font-weight: 750; letter-spacing: -.7px; margin-bottom: 24px }
+header b, .ring, .ring b, .check { display: grid; place-items: center }
+header b { background: #08796e; color: white; border-radius: 10px; width: 34px; height: 34px }
+.banner {
+  justify-content: space-between; color: #d2ebe6; padding: 28px 38px; border-radius: 20px;
+  background: repeating-radial-gradient(circle at 88% 55%, transparent 0 17px, #79e1be14 18px 19px, transparent 20px 28px),
+              linear-gradient(112deg,#102f3a 35%,#11645e);
+}
+h1 { font-size: 36px; letter-spacing: -1.4px; color: white; margin: 0 0 3px }
+.ring { width: 94px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(#87eed0 var(--progress),#40736f 0) }
+.ring b { background: #124c4b; width: 84%; aspect-ratio: 1; border-radius: inherit; color: white; font-size: 21px }
+.layout { display: grid; grid-template-columns: 1fr 33%; align-items: start; gap: 24px; margin-top: 24px }
+form, .list { background: white; border: 1px solid #dee5ea; border-radius: 17px; box-shadow: 0 4px 15px #153b4b05 }
+form { grid-column: 2; grid-row: 1; padding: 24px }
+h2 { margin: 0 0 18px; font-size: 21px; letter-spacing: -.5px }
+fieldset { padding: 0; margin: 0; border: none; min-width: 0 }
+label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 17px }
+small { color: #657481; font-weight: 450 }
+button, input, textarea, select { font: inherit; color: inherit; background: white; border: none; border-radius: 9px }
+input, textarea, select { margin-top: 6px; width: 100%; border: 1px solid #ced9df; padding: 10px 12px; font-weight: 400; display: block }
+textarea { resize: vertical }
+button { cursor: pointer; font-weight: 600; padding: 8px 12px }
+button:hover { background: #edf7f5 }
+button:disabled { opacity: .65; cursor: default }
+.primary { width: 100%; background: #08796e; color: white; padding: 12px }
+.primary:hover { background: #075f57 }
+nav { gap: 5px; padding: 15px 18px; border-bottom: 1px solid #e4ebed }
+nav button { text-transform: capitalize; font-size: 14px; color: #506270 }
+nav small { margin-left: 4px; color: inherit }
+[aria-pressed=true] { background: #def5ee; color: #09695d }
+ul { list-style: none; padding: 0; margin: 0 }
+li { padding: 18px 23px; gap: 15px; align-items: flex-start }
+li + li { border-top: 1px solid #e8edf1 }
+.check { flex: none; border: 2px solid #9baeb8; width: 22px; height: 22px; border-radius: 50%; padding: 0; margin-top: 2px; line-height: 1 }
+.check.completed { background: #08796e; border-color: #08796e; color: white }
+.details { flex: 1; min-width: 0; overflow-wrap: anywhere }
+strong { font-size: 16px; font-weight: 650 }
+strong.completed { color: #647680; text-decoration: line-through }
+p { margin: 3px 0; color: #596e7c; font-size: 14px; white-space: pre-wrap }
+.list > p { padding: 24px; text-align: center }
+.meta { margin-top: 8px; font-size: 12px; text-transform: capitalize; gap: 10px; color: #546775 }
+.meta span { padding: 2px 9px; border-radius: 6px; font-weight: 600 }
+.high { background: #ffe9e7; color: #ab3933 }
+.medium { background: #fff2d5; color: #8c5606 }
+.low { background: #e4effe; color: #275fa4 }
+.delete { color: #71818c; padding: 7px }
+.delete:hover, [role=alert] { color: #b52f32; background: #fff2ef }
+@media (max-width: 780px) {
+  .layout { display: flex; flex-direction: column; align-items: stretch; gap: 16px }
+  .banner, form { padding: 18px }
+  h1 { font-size: 28px }
+  .ring { width: 72px }
+  .ring b { font-size: 17px }
+  nav { padding: 10px 4px; justify-content: space-evenly; gap: 0 }
+  nav button { padding: 8px 5px; font-size: 13px }
+  li { padding: 16px 12px; gap: 10px }
+  input, textarea, select { font-size: 16px }
+  textarea { height: 64px }
+}
