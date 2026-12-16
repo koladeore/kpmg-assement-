@@ -1,0 +1,28 @@
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      DATABASE_URL: postgres://tasks:${POSTGRES_PASSWORD}@db:5432/tasks
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tasks
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: tasks
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - taskdata:/var/lib/postgresql/data
+      - ./sql/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/02-seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U tasks -d tasks"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  taskdata:
